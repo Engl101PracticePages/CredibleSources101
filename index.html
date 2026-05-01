@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Tell If a Source Is Credible</title>
+  <style>
+    :root {
+      --page: #f3efe7;
+      --paper: #fffdf8;
+      --paper-soft: #f8f2e8;
+      --ink: #171a1f;
+      --muted: #5d6670;
+      --rule: rgba(23, 26, 31, 0.18);
+      --rule-soft: rgba(23, 26, 31, 0.10);
+      --red: #8f2f23;
+      --red-soft: #f8e7e1;
+      --blue: #344d63;
+      --blue-soft: #e6edf2;
+      --olive: #57664d;
+      --olive-soft: #e8ede3;
+      --gold: #c89d55;
+      --shadow: 0 22px 65px rgba(35, 26, 17, 0.10);
+      --radius: 18px;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: Arial, Helvetica, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 19px;
+      line-height: 1.68;
+      background:
+        radial-gradient(circle at 6% 4%, rgba(200, 157, 85, 0.16), transparent 24rem),
+        radial-gradient(circle at 92% 0%, rgba(52, 77, 99, 0.10), transparent 24rem),
+        linear-gradient(180deg, var(--page), #eee6db 54%, var(--page));
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 18px 80px;
+    }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .topline span {
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 4px;
+    }
+
+    .masthead {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: clamp(30px, 7vw, 82px);
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .masthead::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid var(--rule-soft);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .chapter-label {
+      color: var(--red);
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(3.4rem, 8vw, 7.25rem);
+      line-height: 0.9;
+      letter-spacing: -0.075em;
+      max-width: 860px;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .deck {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: clamp(1.14rem, 2vw, 1.42rem);
+      line-height: 1.46;
+      margin-bottom: 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .meta-pill {
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: rgba(248, 242, 232, 0.72);
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .reading-layout {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: 20px;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 248, 0.78);
+      box-shadow: 0 12px 36px rgba(35, 26, 17, 0.07);
+      padding: 18px;
+    }
+
+    .toc h2 {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+
+    .toc a {
+      display: block;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 800;
+      line-height: 1.22;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--rule-soft);
+    }
+
+    .toc a span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 400;
+    }
+
+    .article {
+      border: 1px solid var(--rule);
+      border-radius: 28px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      padding: clamp(28px, 5vw, 66px);
+    }
+
+    .section {
+      max-width: 760px;
+      margin: 0 auto 58px;
+    }
+
+    .section + .section::before {
+      content: "";
+      display: block;
+      height: 1px;
+      margin: 0 0 44px;
+      background: linear-gradient(90deg, transparent, var(--rule), transparent);
+    }
+
+    .section-label {
+      color: var(--blue);
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 4.1rem);
+      line-height: 0.96;
+      letter-spacing: -0.055em;
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 2.4vw, 2.05rem);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      margin-bottom: 12px;
+    }
+
+    p { margin-bottom: 18px; }
+
+    .lead {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      color: color-mix(in srgb, var(--ink) 88%, var(--muted) 12%);
+    }
+
+    ul {
+      margin: 0 0 18px;
+      padding-left: 1.15rem;
+    }
+
+    li { margin-bottom: 9px; }
+
+    .source-grid, .domain-grid, .example-grid {
+      display: grid;
+      gap: 14px;
+      margin: 24px 0;
+    }
+
+    .source-grid, .example-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .domain-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .source-card, .domain-card, .example-card, .note-card, .warning-card, .pull-quote, .check-item, .question-card, .try-card {
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      background: rgba(248, 242, 232, 0.52);
+      padding: 18px;
+    }
+
+    .source-card strong, .domain-card strong, .example-card strong, .note-card strong { color: var(--red); }
+
+    .question-list {
+      display: grid;
+      gap: 14px;
+      counter-reset: question;
+      margin-top: 24px;
+    }
+
+    .question-card {
+      counter-increment: question;
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr);
+      gap: 14px;
+      background: rgba(255, 253, 248, 0.66);
+    }
+
+    .question-card::before {
+      content: counter(question);
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--paper);
+      font-weight: 900;
+    }
+
+    .question-card h3 {
+      font-family: var(--sans);
+      font-size: 1.06rem;
+      letter-spacing: 0;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .question-card ul {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 0;
+    }
+
+    .domain-card {
+      min-height: 154px;
+      background: var(--paper-soft);
+    }
+
+    .domain-card code {
+      display: inline-block;
+      padding: 6px 9px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 1.18rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .warning-card {
+      background: var(--red-soft);
+      border-color: rgba(143, 47, 35, 0.28);
+      margin: 26px 0;
+    }
+
+    .warning-card .warning-label {
+      color: var(--red);
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .warning-card p { margin-bottom: 0; }
+
+    .example-card { background: rgba(255, 253, 248, 0.72); }
+
+    .pull-quote {
+      max-width: 840px;
+      margin: 38px auto;
+      padding: 30px;
+      background: linear-gradient(135deg, rgba(248, 242, 232, 0.92), rgba(230, 237, 242, 0.88));
+    }
+
+    .pull-quote p {
+      font-family: var(--serif);
+      font-size: clamp(1.45rem, 3vw, 2.35rem);
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+      margin-bottom: 0;
+    }
+
+    .note-card {
+      background: var(--olive-soft);
+      margin: 24px 0;
+    }
+
+    .try-grid {
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .try-card {
+      background: rgba(255, 253, 248, 0.68);
+    }
+
+    .try-card h3 {
+      font-family: var(--sans);
+      font-size: 1.02rem;
+      line-height: 1.3;
+      letter-spacing: 0;
+      margin-bottom: 10px;
+    }
+
+    .try-card p { margin-bottom: 10px; }
+
+    .try-card summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--blue);
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      background: var(--paper-soft);
+      margin-top: 6px;
+    }
+
+    .try-card summary::-webkit-details-marker { display: none; }
+    .try-card summary::before { content: "+"; font-weight: 900; }
+    .try-card details[open] summary::before { content: "−"; }
+
+    .try-answer {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule-soft);
+    }
+
+    .try-answer strong { color: var(--red); }
+
+    .checklist {
+      display: grid;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .check-item {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      background: rgba(255, 253, 248, 0.62);
+    }
+
+    .check-item::before {
+      content: "✓";
+      color: var(--olive);
+      font-weight: 900;
+    }
+
+    @media (max-width: 980px) {
+      .reading-layout, .source-grid, .domain-grid, .example-grid { grid-template-columns: 1fr; }
+      .toc { position: static; }
+      h1 { font-size: clamp(3rem, 16vw, 5rem); }
+    }
+
+    @media print {
+      body {
+        background: white !important;
+        color: black !important;
+        font-size: 12pt;
+      }
+      .topline, .toc { display: none !important; }
+      .page { max-width: none; padding: 0; }
+      .reading-layout { display: block; }
+      .masthead, .article, .source-card, .domain-card, .example-card, .note-card, .warning-card, .pull-quote, .check-item, .question-card, .try-card {
+        box-shadow: none !important;
+        background: white !important;
+        border: 1px solid #bbb !important;
+        color: black !important;
+      }
+      .section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="topline">
+      <span>ENG 101 Research Reader</span>
+      <span>Chapter Reading</span>
+    </div>
+
+    <header class="masthead">
+      <div class="chapter-label">Research Basics</div>
+      <h1>How to Tell If a Source Is Credible</h1>
+      <p class="deck">A short guide to deciding whether a source is trustworthy enough to use in a college research essay, with clear tests and examples to help you slow down and think.</p>
+      <div class="meta-row">
+        <span class="meta-pill">Reading time: about 8 minutes</span>
+        <span class="meta-pill">Annotate in Hypothesis</span>
+      </div>
+    </header>
+
+    <div class="reading-layout">
+      <nav class="toc" aria-label="Chapter sections">
+        <h2>In this chapter</h2>
+        <a href="#what-source">What is a source?<span>Start with the basics</span></a>
+        <a href="#credible">What makes a source credible?<span>Five questions to ask</span></a>
+        <a href="#website-endings">Website endings<span>.edu, .gov, .org, and .com</span></a>
+        <a href="#books">What about books?<span>Useful but sometimes outdated</span></a>
+        <a href="#peer-review">Peer reviewed sources<span>What the phrase means</span></a>
+        <a href="#experience">Experience as expertise<span>When degrees are not the only measure</span></a>
+        <a href="#try-it">Try it<span>Examples connected to this project</span></a>
+        <a href="#checklist">Checklist<span>Quick final test</span></a>
+      </nav>
+
+      <article class="article">
+        <section class="section" id="intro">
+          <div class="section-label">Opening</div>
+          <p class="lead">When you're writing a research essay, your job is to find information that helps you explain and support your ideas. But not all sources are created equal. Some are well-researched and trustworthy. Others might be outdated, biased, or just plain wrong. So how do you tell the difference?</p>
+          <p>This chapter will help you figure out what makes a source credible, how to think about different types of sources, and what to do when someone doesn’t have a degree but still has valuable experience.</p>
+        </section>
+
+        <section class="section" id="what-source">
+          <div class="section-label">First</div>
+          <h2>What is a “source”?</h2>
+          <p>A source is anywhere you get information from. This could be a news article, a YouTube video, a podcast, a government website, a blog post, a personal story, a textbook, a tweet, or a peer-reviewed journal article.</p>
+          <div class="source-grid">
+            <div class="source-card"><strong>Text sources</strong><br>News articles, books, textbooks, blog posts, and peer-reviewed journal articles.</div>
+            <div class="source-card"><strong>Digital media</strong><br>YouTube videos, podcasts, websites, tweets, and social media posts.</div>
+            <div class="source-card"><strong>Institutions</strong><br>Government websites, university pages, nonprofits, and company sites.</div>
+            <div class="source-card"><strong>People and experience</strong><br>Personal stories, interviews, firsthand accounts, and community knowledge.</div>
+          </div>
+          <p>Some sources are more trustworthy than others. Your job is to decide which ones help your reader trust you.</p>
+        </section>
+
+        <section class="section" id="credible">
+          <div class="section-label">Main tool</div>
+          <h2>What makes a source credible?</h2>
+          <p>There is not one single test that works for every source. Instead, ask a few clear questions and look for patterns.</p>
+          <div class="question-list">
+            <div class="question-card"><div><h3>Who wrote it?</h3><ul><li>Is the author an expert in the field?</li><li>Do they have relevant experience or education?</li><li>If not, do they show where their information came from?</li></ul></div></div>
+            <div class="question-card"><div><h3>Where was it published?</h3><ul><li>Was it published by a respected site, school, newsroom, government agency, or nonprofit?</li><li>Be cautious with personal blogs, unmoderated forums, or random social media posts.</li></ul></div></div>
+            <div class="question-card"><div><h3>Is it recent?</h3><ul><li>For most topics, newer is better.</li><li>Try to use sources from the last 5 to 10 years unless older material is still relevant.</li></ul></div></div>
+            <div class="question-card"><div><h3>Does it use evidence?</h3><ul><li>Does it give examples, cite facts, link to studies, or explain where information comes from?</li><li>Be careful if a source mostly says “trust me” or relies only on emotion.</li></ul></div></div>
+            <div class="question-card"><div><h3>Is it biased?</h3><ul><li>Does it only show one side?</li><li>Can you find another source that gives a different view?</li><li>Does it leave out key facts or twist information?</li></ul></div></div>
+          </div>
+          <div class="warning-card">
+            <div class="warning-label">Red flag</div>
+            <p>If a source sounds emotional, opinionated, or overly confident but gives no evidence, examples, links, facts, or clear author information, pause before using it. A strong source gives your reader more than “trust me.”</p>
+          </div>
+        </section>
+
+        <section class="section" id="website-endings">
+          <div class="section-label">Helpful clue</div>
+          <h2>Website endings can give you clues.</h2>
+          <p>A website ending does not guarantee that a source is good or bad, but it can help you start asking better questions.</p>
+          <div class="domain-grid">
+            <div class="domain-card"><code>.edu</code><br><strong>Education</strong><br>Often connected to a college or university. These can be strong sources for academic or institutional information.</div>
+            <div class="domain-card"><code>.gov</code><br><strong>Government</strong><br>Often useful for data, laws, public programs, policy, and official information.</div>
+            <div class="domain-card"><code>.org</code><br><strong>Organizations</strong><br>Often used by nonprofits or organizations. Still check who runs the site and what their purpose is.</div>
+            <div class="domain-card"><code>.com</code><br><strong>Commercial sites</strong><br>Not automatically bad, but be cautious with lots of ads, no author listed, or opinion-heavy writing without facts.</div>
+          </div>
+          <p>A website ending is only a clue. You still need to ask who wrote the source, where it was published, whether it is current, and what evidence it uses.</p>
+        </section>
+
+        <div class="pull-quote">
+          <p>A credible source does not have to be perfect. It needs to give your reader a reason to trust the information you are using.</p>
+        </div>
+
+        <section class="section" id="books">
+          <div class="section-label">Source type</div>
+          <h2>What about books?</h2>
+          <p>Books can be great sources, especially when they are published by university presses, experts in the field, or reputable publishers.</p>
+          <p>But books can also get outdated. For fast-changing topics like technology, health, or science, a newer article or report may be more useful than an older book.</p>
+        </section>
+
+        <section class="section" id="peer-review">
+          <div class="section-label">Academic sources</div>
+          <h2>What does “peer reviewed” mean?</h2>
+          <p>Peer-reviewed sources are articles that have been reviewed by other experts before they are published. These are often published in academic journals.</p>
+          <div class="note-card"><strong>Important:</strong> You are not required to use peer-reviewed sources for this essay, but it is helpful to know what they are.</div>
+          <p>Peer-reviewed sources are usually detailed, research-heavy, and written for experts rather than general readers. You might find them in databases like JSTOR, ProQuest, or Google Scholar.</p>
+        </section>
+
+        <section class="section" id="experience">
+          <div class="section-label">Expertise</div>
+          <h2>What if the person isn’t a professor?</h2>
+          <p>Sometimes, a person without a degree still has real knowledge. Experience can be a form of expertise, especially when the topic is about identity, community, work, or lived situations.</p>
+          <p>Ask yourself whether the person has firsthand experience, whether they have worked in the field for many years, or whether they are speaking about their own life or community.</p>
+          <div class="example-grid">
+            <div class="example-card"><strong>Example: community knowledge</strong><br>A high school student writing about food insecurity in their neighborhood can be a valuable source because they are speaking from direct experience.</div>
+            <div class="example-card"><strong>Example: firsthand labor knowledge</strong><br>A farmworker explaining labor conditions may know more from direct experience than a professor who has only read about those conditions.</div>
+          </div>
+        </section>
+
+        <section class="section" id="try-it">
+          <div class="section-label">Try it</div>
+          <h2>Is this source credible?</h2>
+          <p>These examples connect directly to the kinds of sources you might find for your own career, college, and scholarship research. Open each one to reveal the explanation.</p>
+          <div class="try-grid">
+            <div class="try-card">
+              <h3>Example 1: A college information catalog</h3>
+              <p>A website lists college rankings, tuition estimates, acceptance rates, and program summaries for many schools. It is useful, but it is not the actual school website.</p>
+              <details>
+                <summary>Reveal explanation</summary>
+                <div class="try-answer"><strong>Use it carefully.</strong> A site like this can help you explore options, but for your research essay you should verify important details on the actual school or program page, especially tuition, requirements, deadlines, and scholarships.</div>
+              </details>
+            </div>
+
+            <div class="try-card">
+              <h3>Example 2: The actual program page</h3>
+              <p>A university webpage explains its nursing program requirements, prerequisites, application deadline, tuition links, and contact information. The page is on the university’s official website.</p>
+              <details>
+                <summary>Reveal explanation</summary>
+                <div class="try-answer"><strong>Yes, probably credible.</strong> This is the actual institution describing its own program. You should still make sure you are on the specific page you used, not just the school homepage.</div>
+              </details>
+            </div>
+
+            <div class="try-card">
+              <h3>Example 3: A company selling a program</h3>
+              <p>A training company says its certificate is “the fastest way to get a high-paying tech job.” The page has testimonials and a payment plan, but does not link to outside salary data or job placement evidence.</p>
+              <details>
+                <summary>Reveal explanation</summary>
+                <div class="try-answer"><strong>Use it carefully.</strong> The company may have useful information about its own program, but it is also trying to sell you something. Verify salary, job placement, and career claims with outside sources like BLS, CareerOneStop, school pages, or job postings.</div>
+              </details>
+            </div>
+
+            <div class="try-card">
+              <h3>Example 4: A real job posting</h3>
+              <p>A current job posting from a school district lists the job title, pay range, required education, preferred qualifications, application materials, and closing date.</p>
+              <details>
+                <summary>Reveal explanation</summary>
+                <div class="try-answer"><strong>Yes, useful for this assignment.</strong> A job posting is a strong source for what employers are asking for right now. It may not show the whole career field, so compare it with BLS, CareerOneStop, or another job posting when needed.</div>
+              </details>
+            </div>
+
+            <div class="try-card">
+              <h3>Example 5: School homepage vs. specific program page</h3>
+              <p>A student uses the homepage for a university as their source for transfer requirements. The homepage is official, but it does not show the exact requirements they are discussing.</p>
+              <details>
+                <summary>Reveal explanation</summary>
+                <div class="try-answer"><strong>Use a more specific page.</strong> The school homepage may be credible, but it is too general. For research, use the exact program, admissions, tuition, scholarship, or transfer requirements page where the information appears.</div>
+              </details>
+            </div>
+
+            <div class="try-card">
+              <h3>Example 6: A scholarship aggregator</h3>
+              <p>A website lists “50 scholarships for future nurses” and includes short descriptions, but some links are old and the site is covered in ads.</p>
+              <details>
+                <summary>Reveal explanation</summary>
+                <div class="try-answer"><strong>Use it carefully.</strong> A scholarship list can help you discover possible options, but you should verify scholarship details on the actual school, foundation, organization, or scholarship provider page.</div>
+              </details>
+            </div>
+
+            <div class="try-card">
+              <h3>Example 7: An AI-generated summary</h3>
+              <p>An AI tool gives a quick summary of a career path and says the job usually requires a bachelor’s degree, but it does not provide links to the sources it used.</p>
+              <details>
+                <summary>Reveal explanation</summary>
+                <div class="try-answer"><strong>Verify it first.</strong> AI can be useful for brainstorming or finding search terms, but it should not be your final source. Check the claim against real sources like BLS, CareerOneStop, school pages, job postings, or official program websites.</div>
+              </details>
+            </div>
+
+            <div class="try-card">
+              <h3>Example 8: A Reddit post about a career</h3>
+              <p>A Reddit user says a certain career is “not worth it anymore” and describes their own bad experience in the field. Other commenters disagree.</p>
+              <details>
+                <summary>Reveal explanation</summary>
+                <div class="try-answer"><strong>Use it carefully.</strong> Personal experience can be valuable, but a Reddit post should not be your main proof for career requirements, salary, or job outlook. It might help you notice questions to research, but you should verify claims with stronger sources.</div>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="checklist">
+          <div class="section-label">Final test</div>
+          <h2>Quick credibility checklist</h2>
+          <p>Before using a source, ask:</p>
+          <div class="checklist">
+            <div class="check-item">Can I tell who the author is and what their background is?</div>
+            <div class="check-item">Is the source published in a trustworthy place?</div>
+            <div class="check-item">Is the information up to date?</div>
+            <div class="check-item">Does the source give evidence, or does it mostly give opinions?</div>
+            <div class="check-item">Is this person qualified by education, real-world experience, or both?</div>
+          </div>
+          <p style="margin-top:24px;">If you answer yes to most of these, you are probably looking at a credible source.</p>
+        </section>
+      </article>
+    </div>
+  </div>
+</body>
+</html>
